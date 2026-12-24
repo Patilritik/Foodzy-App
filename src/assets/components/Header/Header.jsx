@@ -22,10 +22,24 @@ function Header() {
                 {/* <!-- navbar --> */}
                 <nav class="flex justify-between bg-transparent text-white w-full">
                     <div class="px-3 sm:px-5 xl:px-12 py-4 sm:py-6 flex w-full flex-wrap items-center justify-between">
-                        <a class="text-3xl font-bold font-heading flex " href="#">
+                        {/* <a class="text-3xl font-bold font-heading flex " href="#">
                             <img class="h-9" src="/Header Images/beef large.png" alt="logo" />
-                            <h1 className='ml-3 font-slabo text-yellow-400'>Foodzy</h1>
+                            <h1 NavLink to="/index.html" className='ml-3 font-slabo text-yellow-400'>Foodzy</h1>
                         </a>
+                        
+                        */}
+
+                        <NavLink to="/" className="flex items-center text-3xl">
+                            <img
+                                src="/Header Images/beef large.png"
+                                alt="Foodzy Logo"
+                                className="w-12 h-10"
+                            />
+
+                            <h1 className="ml-3 font-slabo text-yellow-400">
+                                Foodzy
+                            </h1>
+                            </NavLink>
                         <button
                             type='button'
                             className='lg:hidden inline-flex items-center justify-center rounded p-2 text-white hover:text-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400'
