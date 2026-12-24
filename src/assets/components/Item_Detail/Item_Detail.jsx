@@ -3,7 +3,7 @@ import '../../../Styles/Section2.css'
 import Item from '../../DataItems/Section4Data'
 import { useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { addToCart , incrementQty } from '../../../Redux/Slices/CartItemSlice';
+import { addToCart } from '../../../Redux/Slices/CartItemSlice';
 
 function Item_Detail() {
   const [Discription, setDiscription] = useState(true)
@@ -29,13 +29,17 @@ function Item_Detail() {
 
   
   const clickHandler = ()=>{
-    console.log("input",inputQtyRef.current.value)
-    const qty = parseInt(inputQtyRef.current.value);
-    item["quantity"] = qty
-    // console.log(typeof(parseInt(qty)))
-    dispatch(addToCart(item))
-    // dispatch(incrementQty(inputQtyRef.current.value, item))
-    // alert("dispatched")
+    const quantityInput = inputQtyRef.current
+    if (!quantityInput.reportValidity()) {
+      return
+    }
+
+    const quantity = Number(quantityInput.value)
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+      return
+    }
+
+    dispatch(addToCart({ ...item, quantity }))
   }
 
 
@@ -81,7 +85,7 @@ function Item_Detail() {
 
 
               <div class="flex flex-wrap gap-4 mt-10 slide-right">
-                <input type="number"  ref={inputQtyRef} className='text-black min-w-[100px] px-4 py-2.5 rounded-full w-36 focus:outline-none' min={1} max={10} defaultValue={1} />
+                <input type="number" ref={inputQtyRef} className='text-black min-w-[100px] px-4 py-2.5 rounded-full w-36 focus:outline-none' min={1} max={10} defaultValue={1} required />
                 <button onClick={() => clickHandler()} type="button" class="min-w-[200px] px-4 py-3 text-xl bg-red-500  rounded-full hover:bg-red-600 text-white font-bold ">Add to Cart</button>
                 {/* dispatch(addToCart(item) */}
               </div>

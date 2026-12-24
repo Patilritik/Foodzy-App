@@ -10,12 +10,11 @@ export const CartItemSlice = createSlice({
    },
    reducers: {
       addToCart: (state, action) => {
-         const OldItems = state.cart.find((item) => item.id === action.payload.id)
-         console.log("from slice", action.payload)
-         if (OldItems) {
-            OldItems.quantity += action.payload.quantity;
+         const existingItem = state.cart.find((item) => item.id === action.payload.id)
+         if (existingItem) {
+            existingItem.quantity += action.payload.quantity
          } else {
-            state.cart.push({ ...action.payload , quantity : action.payload.quantity})
+            state.cart.push({ ...action.payload, quantity: action.payload.quantity })
          }
       },
 
@@ -23,14 +22,36 @@ export const CartItemSlice = createSlice({
          const removeItem = state.cart.filter((item) => item.id !== action.payload.id)
          state.cart = removeItem
       },
+
+      incrementCartQty: (state, action) => {
+         const cartItem = state.cart.find((item) => item.id === action.payload)
+         if (cartItem) {
+            cartItem.quantity += 1
+         }
+      },
+
+      decrementCartQty: (state, action) => {
+         const cartItem = state.cart.find((item) => item.id === action.payload)
+         if (cartItem && cartItem.quantity > 1) {
+            cartItem.quantity -= 1
+         }
+      },
       
       // setting quanity based on the input field 
       incrementQty: (state, action) => {
             const cartItem = state.cart.find((item)=> item.id === action.payload.id)
             const qty = action.payload.quantity;
-            cartItem.quantity = qty
+            if (cartItem && Number.isInteger(qty) && qty > 0) {
+               cartItem.quantity = qty
+            }
       }
    }
 })
-export const { addToCart, removeFromCart , incrementQty} = CartItemSlice.actions
+export const {
+   addToCart,
+   removeFromCart,
+   incrementCartQty,
+   decrementCartQty,
+   incrementQty,
+} = CartItemSlice.actions
 export default CartItemSlice.reducer
