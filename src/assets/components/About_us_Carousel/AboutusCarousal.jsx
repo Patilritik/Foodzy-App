@@ -15,7 +15,7 @@ export default function AboutusCarousal() {
         <>
         <div className='bg-custom-blue text-white font-slabo py-12 '>
                 <h1 className='text-center text-4xl font-bold py-2 slide-left'>Behind The Taste</h1>
-                <p className='text-justify px-72 text-sm text-gray-200 font slide-left'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nesciunt voluptas officia sint, nam ab recusandae tempore natus magni delectus perferendis quaerat ipsum hic aliquid soluta, dolorum fugiat. Autem tenetur officiis, quaerat similique totam deleniti qui vel magnam dolor maiores incidunt.</p>
+                <p className='text-justify px-4 sm:px-8 md:px-24 lg:px-72 text-sm text-gray-200 font slide-left'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nesciunt voluptas officia sint, nam ab recusandae tempore natus magni delectus perferendis quaerat ipsum hic aliquid soluta, dolorum fugiat. Autem tenetur officiis, quaerat similique totam deleniti qui vel magnam dolor maiores incidunt.</p>
         </div>
         <div className='bg-custom-blue text-white flex flex-wrap justify-evenly font-slabo '>
             {profileData.map((profile, index) => {

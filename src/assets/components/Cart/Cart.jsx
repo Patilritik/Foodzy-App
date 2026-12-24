@@ -40,7 +40,7 @@ export default function Cart() {
 
     return (
         <div  >
-            <div className='fixed right-0 w-4/12 bg-white z-10 top-0 h-screen  text-black font-normal slide-right '>
+            <div className='fixed right-0 w-full sm:w-8/12 lg:w-4/12 bg-white z-10 top-0 h-screen text-black font-normal slide-right'>
                 <div className='flex justify-between p-2'>
                     <h1 className='pl-4 text-black text-center text-2xl font-bold pt-2'>Your Cart</h1>
                     <button onClick={() => dispatch(change())} className='mt-2 bg-red-500 rounded-full w-6 h-6 font-bold'>X</button>

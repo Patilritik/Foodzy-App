@@ -1,6 +1,6 @@
 
 .slide-left{
-    animation: slide-left 1s ease-in-out;
+    animation: slide-left 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes slide-left {
     0%{
@@ -14,7 +14,7 @@
 }
 
 .slide-right{  
-    animation: slide-right 1s ease-in-out  ;
+    animation: slide-right 1s cubic-bezier(0.22, 1, 0.36, 1);
     /* overflow-y: hidden; */
 }
 @keyframes slide-right {
@@ -31,7 +31,7 @@
 }
 
 .slide-top{
-    animation: slide-top 2s ease-in-out ;
+    animation: slide-top 2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes slide-top {
     0%{

@@ -16,13 +16,13 @@ function Section2() {
     <>
       <section className='bg-custom-lightBlue opacity-125 rounded' >
 
-        <div className='font-sourceSerif font-extrabold w-full h-full rounded-md bg-hero-image bg-cover pb-12'>
+        <div className='speciality-content font-sourceSerif font-extrabold w-full h-full rounded-md bg-hero-image bg-cover pb-12'>
 
-          <div className=' flex '>
-            <h3 className='w-full h-40 font-sourceSerif text-white text-5xl mt-24 mx-12 slide-left'>Foodzy Speciality  <br /> Fresh burger</h3>
+          <div className='flex'>
+            <h3 className='speciality-title w-full h-40 font-sourceSerif text-white text-5xl mt-24 mx-12 slide-left'>Foodzy Speciality  <br /> Fresh burger</h3>
           </div>
 
-          <div className='ml-0  flex  flex-wrap justify-evenly mt-[-48vh] slide-left'>
+          <div className='speciality-items ml-0 flex flex-wrap justify-evenly mt-[-48vh] slide-left'>
 
             {
               slicedItem.map((item, index) => {
@@ -32,7 +32,7 @@ function Section2() {
 
            
 
-            <div className='slide-right'>
+            <div className='speciality-decoration slide-right'>
               <img src="/Section2 Images/63bbdce866c7034fc46d6891_image_here.png" alt="" className=' mt-72 rounded-xl' />
             </div>
           </div>

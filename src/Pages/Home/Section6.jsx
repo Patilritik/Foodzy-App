@@ -6,12 +6,12 @@ import '../../Styles/Section2.css'
 export default function Section6() {
     return (
         <>
-            <div className=' bg-custom-blue mt-[-1vh] text-white font-slabo py-36 pl-16'>
+            <div className='reviews-section bg-custom-blue mt-[-1vh] text-white font-slabo py-36 pl-16'>
 
 
-                <div className='flex items-center space-x-72'>
+                <div className='reviews-content flex items-center space-x-72'>
 
-                    <span className='w-2/5 '>
+                    <span className='reviews-count w-2/5'>
                     <span className='text-gray-500 slide-left'>Customer reviews</span>
                     <span className='slide-left flex text-9xl font-bold animate-[counter_7s_ease-in-out_forwards] tabular-nums [counter-set:_num_var(--num)] before:content-[counter(num)]'>+</span>
                     </span>

@@ -13,8 +13,8 @@ export default function Contact() {
             <div class=" pt-24  md:px-6 bg-custom-lightBlue">
 
                 <section class="pb-12 text-center bg-custom-lightBlue slide-top">
-                    <div class="mx-auto max-w-[700px] md:px-3">
-                        <h2 class=" text-5xl font-extrabold ">Ask any question</h2>
+                    <div class="mx-auto w-full max-w-[700px] px-4 md:px-3">
+                        <h2 class="text-3xl sm:text-5xl font-extrabold">Ask any question</h2>
                         <p className='mb-8 text-gray-500 text-sm mt-6'>Your email address will not be published.</p>
                         <form>
                             <div class="relative mb-10" data-te-input-wrapper-init>

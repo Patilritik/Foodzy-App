@@ -6,8 +6,8 @@ function Footer() {
   return (
 
     <section class="pt-10 pb-8 bg-footer-image bg-center bg-cover sm:pt-16 lg:pt-24 text-white font-slabo">
-      <div class=" mx-auto   max-w-7xl mb-12">
-        <div class="grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-4 md:gap-x-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 mb-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-4 md:gap-x-12">
           <div className='sm:px-6 slide-top'>
             <img src="/Header Images/beef large.png" className="h-10 w-10" alt="" />
             <h2>Foodzy</h2>

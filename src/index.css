@@ -7,10 +7,562 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  /* background-color: #21242C; */
 }
 
 
 :root {
-  --font-medium :2rem;
+  font-size: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+}
+
+.ingredients-content {
+  width: min(100% - 3rem, 76rem);
+  padding-bottom: 4rem;
+}
+
+.ingredient-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin: 3rem auto 0;
+}
+
+.ingredient-list {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(7rem, auto));
+  align-items: center;
+  gap: 1rem;
+}
+
+.ingredient-note {
+  position: relative;
+  min-width: 0;
+  text-align: left;
+}
+
+.ingredient-list-right .ingredient-note {
+  text-align: right;
+}
+
+.ingredient-note::before,
+.ingredient-note::after {
+  position: absolute;
+  top: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.ingredient-note::before {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 0.2rem solid white;
+  border-radius: 50%;
+  background: #e53946;
+  transform: translateY(-50%);
+}
+
+.ingredient-note::after {
+  height: 1px;
+  background: #4b5563;
+}
+
+.ingredient-list-left .ingredient-note::before {
+  right: -1.9rem;
+}
+
+.ingredient-list-left .ingredient-note::after {
+  right: -1.4rem;
+  width: clamp(2rem, 5vw, 5rem);
+}
+
+.ingredient-list-right .ingredient-note::before {
+  left: -1.9rem;
+}
+
+.ingredient-list-right .ingredient-note::after {
+  left: -1.4rem;
+  width: clamp(2rem, 5vw, 5rem);
+}
+
+.ingredient-figure {
+  position: relative;
+  min-width: 0;
+}
+
+.ingredient-burger {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding-top: 0;
+}
+
+.ingredient-decoration {
+  position: absolute;
+  width: 2.5rem;
+  height: auto;
+}
+
+.ingredient-chili {
+  top: 28%;
+  left: -0.5rem;
+}
+
+.ingredient-herb {
+  top: 52%;
+  left: 0;
+}
+
+@media (max-width: 767px) {
+  .hero-content {
+    padding: 1rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 9vw, 3.5rem);
+    line-height: 1.1;
+  }
+
+  .hero-product {
+    width: min(80vw, 24rem);
+    height: auto;
+    margin: 1rem auto !important;
+  }
+
+  .hero-name {
+    margin: 0 !important;
+    font-size: clamp(3rem, 15vw, 5rem);
+    line-height: 1.05;
+  }
+
+  .hero-decoration,
+  .gallery-decoration {
+    display: none;
+  }
+
+  .speciality-title {
+    width: auto;
+    height: auto;
+    margin: 3rem 0 1.5rem;
+    padding: 0 1rem;
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+  }
+
+  .speciality-items {
+    margin-top: 0 !important;
+    gap: 1.5rem;
+    padding: 0 1rem 2rem;
+  }
+
+  .speciality-items > div {
+    margin: 0 !important;
+  }
+
+  .speciality-decoration img {
+    width: min(100%, 24rem);
+    margin-top: 0 !important;
+  }
+
+  .ingredients-section {
+    padding: 0 1rem 2rem;
+  }
+
+  .ingredients-section h1:first-child {
+    padding-top: 3rem;
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+  }
+
+  .ingredient-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .ingredient-figure {
+    grid-row: 1;
+    width: min(100%, 34rem);
+    margin: 0 auto;
+  }
+
+  .ingredient-burger {
+    padding-top: 2rem;
+  }
+
+  .ingredient-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  .ingredient-note {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0 !important;
+    text-align: center;
+  }
+
+  .ingredient-note h2 {
+    font-size: 1rem;
+  }
+
+  .ingredient-note p {
+    font-size: 0.875rem;
+  }
+
+  .ingredient-note::before,
+  .ingredient-note::after,
+  .ingredient-decoration {
+    display: none;
+  }
+
+  .menu-filters {
+    width: 100%;
+    padding: 0 0.5rem;
+  }
+
+  .menu-filters ul {
+    margin: 1rem 0 0;
+    padding: 0.5rem 0;
+  }
+
+  .menu-filters li {
+    width: auto;
+    flex: 1 1 28%;
+  }
+
+  .menu-filters button {
+    padding: 0.5rem 0.25rem;
+  }
+
+  .menu-card {
+    width: calc(100vw - 2rem);
+    max-width: 34rem;
+    height: auto;
+    align-items: center;
+    padding: 0.75rem;
+  }
+
+  .menu-card-copy {
+    min-width: 0;
+    margin-left: 0.75rem;
+    flex: 1;
+  }
+
+  .menu-card-description {
+    overflow-wrap: anywhere;
+  }
+
+  .delivery-banner {
+    padding: 2rem 1rem;
+    background-position: center;
+  }
+
+  .delivery-stamp {
+    position: static;
+    width: fit-content;
+    margin: 0 0 2rem auto;
+    margin-right: 1rem;
+    font-size: clamp(1.5rem, 7vw, 2.25rem);
+    text-align: right;
+  }
+
+  .delivery-stamp span {
+    font-size: inherit;
+  }
+
+  .delivery-copy {
+    max-width: 44rem;
+    padding: 0 1rem;
+  }
+
+  .delivery-copy h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.15;
+  }
+
+  .delivery-copy p br {
+    display: none;
+  }
+
+  .delivery-action {
+    margin-left: 1rem !important;
+  }
+
+  .reviews-section {
+    padding: 4rem 1rem;
+  }
+
+  .reviews-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+
+  .reviews-content > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0;
+  }
+
+  .reviews-count,
+  .reviews-content > div {
+    width: 100%;
+  }
+
+  .reviews-count > span:nth-child(2) {
+    font-size: clamp(4rem, 20vw, 7rem);
+  }
+
+  .testimonial-card {
+    height: auto;
+    min-height: 16rem;
+    margin: 0;
+    padding: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .testimonial-card h2:nth-child(2) {
+    min-height: 5rem;
+  }
+
+  .gallery-banner {
+    min-height: 18rem;
+    padding: 5rem 1rem;
+    text-align: center;
+  }
+
+  .gallery-banner h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .gallery-item h1 {
+    font-size: 1.5rem;
+  }
+
+  .item-detail {
+    display: block;
+  }
+
+  .item-detail-info {
+    margin: 0;
+  }
+
+  .item-detail h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .item-detail-tabs {
+    width: 100%;
+  }
+
+  .item-detail-info .my-8 {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .ingredient-list {
+    grid-template-columns: 1fr;
+  }
+
+  .speciality-items {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .menu-card > img {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .menu-card-description {
+    font-size: 0.8rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-title {
+    font-size: clamp(3.5rem, 8vw, 5rem);
+  }
+
+  .hero-product {
+    width: min(60vw, 32rem);
+    height: auto;
+  }
+
+  .hero-name {
+    font-size: clamp(5rem, 12vw, 7rem);
+  }
+
+  .speciality-title {
+    width: auto;
+    height: auto;
+    margin: 4rem 0 2rem;
+    padding: 0 2rem;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  .speciality-items {
+    margin-top: 0 !important;
+    gap: 1.5rem;
+    padding: 0 1.5rem 2rem;
+  }
+
+  .speciality-items > div {
+    margin: 0 !important;
+  }
+
+  .speciality-decoration img {
+    width: min(36vw, 24rem);
+    margin-top: 0 !important;
+  }
+
+  .ingredients-section {
+    padding: 0 2rem 3rem;
+  }
+
+  .ingredient-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .ingredient-figure {
+    grid-row: 1;
+    width: min(100%, 42rem);
+    margin: 0 auto;
+  }
+
+  .ingredient-burger {
+    padding-top: 2rem;
+  }
+
+  .ingredient-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 1.5rem;
+    margin: 0;
+  }
+
+  .ingredient-list-right .ingredient-note {
+    text-align: center;
+  }
+
+  .ingredient-note {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0 !important;
+    text-align: center;
+  }
+
+  .ingredient-note::before,
+  .ingredient-note::after,
+  .ingredient-decoration {
+    display: none;
+  }
+
+  .menu-filters {
+    width: 100%;
+    max-width: 52rem;
+    padding: 0 1rem;
+  }
+
+  .menu-filters ul {
+    margin: 1.5rem 0 0;
+  }
+
+  .menu-card {
+    width: min(80vw, 42rem);
+    height: auto;
+    align-items: center;
+  }
+
+  .delivery-banner {
+    padding: 4rem 2rem;
+  }
+
+  .delivery-stamp {
+    position: static;
+    width: fit-content;
+    margin: 0 0 2rem auto;
+    margin-right: 2rem;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    text-align: right;
+  }
+
+  .delivery-copy {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .delivery-action {
+    margin-left: 2rem !important;
+  }
+
+  .delivery-copy h1 {
+    font-size: clamp(2.5rem, 5vw, 3rem);
+  }
+
+  .reviews-section {
+    padding: 5rem 2rem;
+  }
+
+  .reviews-content {
+    gap: 3rem;
+  }
+
+  .reviews-content > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0;
+  }
+
+  .reviews-count,
+  .reviews-content > div {
+    width: 50%;
+  }
+
+  .testimonial-card {
+    height: auto;
+    min-height: 16rem;
+    margin: 0;
+    padding: 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  .gallery-banner {
+    min-height: 22rem;
+    padding: 6rem 2rem;
+  }
+
+  .item-detail-info {
+    margin: 0 1rem;
+  }
+
+  .item-detail-tabs {
+    width: min(100%, 24rem);
+  }
+
+  .item-detail-info .my-8 {
+    width: 100%;
+  }
 }

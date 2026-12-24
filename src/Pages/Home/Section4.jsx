@@ -30,8 +30,8 @@ function Section4() {
                 <p className='text-center text-gray-300 text-sm mt-4'>Lorem ipsum dolor sit amet, consectetur adipisicing elit.<br /> Illum laborum ducimus odit quaerat autem nemo dolore quis doloribus perspiciatis illo.</p>
             </div>
 
-            <div className=' w-8/12 m-auto '>
-                <ul className=' flex space-x-1 mx-24 p-4 mt-6 text-gray-600 '>
+            <div className='menu-filters w-8/12 m-auto'>
+                <ul className='flex flex-wrap justify-center gap-1 p-4 mt-6 text-gray-600 md:flex-nowrap md:space-x-1'>
 
                     <li className={`hover:bg-red-600 hover:text-white w-full text-center p-2 ${active === "All" ? " border-b-2 border-red-500 " : ""}`}  >
                         <button onClick={FilterData}  value={"All"}>  All</button>
@@ -68,7 +68,7 @@ function Section4() {
 
             </div>
 
-            <ul>
+            <ul className='menu-items'>
 
                 {/* Data comming from stored Section4 data folder */}
                 {item.map((items, index) => (

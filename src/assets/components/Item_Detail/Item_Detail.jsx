@@ -56,7 +56,7 @@ function Item_Detail() {
   }
 
   return (
-    <div className='bg-custom-blue text-white flex justify-evenly font-slabo'>
+    <div className='item-detail bg-custom-blue text-white flex justify-evenly font-slabo'>
         
 
       <div class="text-white">
@@ -88,8 +88,8 @@ function Item_Detail() {
             </div>
           </div>
 
-          <div className='mx-10 slide-left'>
-            <div className='p-[0.6px] h-10 flex justify-around bg-white text-black space-x-1 w-96'>
+          <div className='item-detail-info mx-10 slide-left'>
+            <div className='item-detail-tabs p-[0.6px] h-10 flex justify-around bg-white text-black space-x-1 w-96'>
               <button className='w-full  text-center hover:bg-black hover:text-white' onClick={handleDiscription}>Description</button>
               <button className='w-full  text-center hover:bg-black hover:text-white ' onClick={handleShipping}>Shipping</button>
               <button className='w-full  text-center hover:bg-black hover:text-white ' onClick={handleReturn}>Return</button>

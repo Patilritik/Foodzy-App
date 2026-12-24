@@ -1,13 +1,9 @@
 .big:hover{
-    transition: translate ease-in-out 3s;
-
-    animation: motion 3s infinite;
+    transition: translate 3s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: motion 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 
 }
 
-*{
-    font-size : 1.12rem ;
-}
 @keyframes motion {
     0%{
         translate: 0 0%;
@@ -20,7 +16,7 @@
     }
 }
 .foodzy{
-    animation: slide-up 2s ease-in-out  backwards;
+    animation: slide-up 2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 @keyframes slide-up {
      0%{
